@@ -43,34 +43,42 @@
 .md-typeset table:not([class]) {
   font-size: 0.85rem;
 }
-.md-typeset .platform-table-wrap {
-  margin: 1em 0;
-  overflow-x: auto;
+
+.md-typeset .platform-grid {
+  display: grid;
+  gap: 0.8em;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  margin: 1em 0 2em;
 }
 
-.md-typeset .platform-table {
-  border-collapse: collapse;
-  font-size: 0.8rem;
-  min-width: 32rem;
-  width: 100%;
-}
-
-.md-typeset .platform-table td {
+.md-typeset .platform-tile {
+  align-items: center;
+  background-color: var(--md-code-bg-color);
   border: 0.05rem solid var(--md-typeset-table-color);
-  padding: 0.6em 0.8em;
+  border-radius: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0.9em 0.6em;
   text-align: center;
-  vertical-align: middle;
+  width: auto; /* Material sets figure { width: fit-content }; undo it so tiles fill the column */
 }
 
-.md-typeset .platform-table td:first-child {
-  text-align: left;
-  white-space: nowrap;
-}
-.md-typeset .platform-table img {
+.md-typeset .platform-tile img {
   display: block;
   height: 100px;
-  margin: 0.5em auto 0;
+  max-width: 100%;
+  object-fit: contain;
   width: auto;
+}
+
+.md-typeset .platform-tile figcaption {
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  margin: 0.7em 0 0;
+  max-width: none;
 }
 
 /* Footer */

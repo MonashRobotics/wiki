@@ -43,6 +43,35 @@
 .md-typeset table:not([class]) {
   font-size: 0.85rem;
 }
+.md-typeset .platform-table-wrap {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.md-typeset .platform-table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 32rem;
+  width: 100%;
+}
+
+.md-typeset .platform-table td {
+  border: 0.05rem solid var(--md-typeset-table-color);
+  padding: 0.6em 0.8em;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.md-typeset .platform-table td:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+.md-typeset .platform-table img {
+  display: block;
+  height: 100px;
+  margin: 0.5em auto 0;
+  width: auto;
+}
 
 /* Footer */
 .md-footer-meta {

@@ -1,6 +1,7 @@
 # Research Platforms
 
-<table>
+<div class="platform-table-wrap">
+<table class="platform-table">
 <tr align="center">
   <td align="left"><b>Manipulator</b></td>
   <td>
@@ -73,6 +74,7 @@
   <td></td>
 </tr>
 </table>
+</div>
 
 # Other Robots
 

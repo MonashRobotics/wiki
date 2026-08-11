@@ -75,6 +75,7 @@ nav:
     - S Drive: storage/s-drive.md
   - Meetings: meetings.md
   - Presentations: presentations.md
+  - Hardwares: Available_Platforms.md
 
 markdown_extensions:
   - admonition

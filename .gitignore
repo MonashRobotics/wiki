@@ -1,0 +1,8 @@
+# Python bytecode from loading hooks/*.py
+__pycache__/
+
+# Output of `mkdocs build`
+site/
+
+# Spreadsheets exported by scripts/platforms_to_xlsx.py
+*.xlsx

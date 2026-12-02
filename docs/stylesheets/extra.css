@@ -44,6 +44,7 @@
   font-size: 0.85rem;
 }
 
+/* Hardwares page: robot tiles and detail cards (built by hooks/platforms.py) */
 .md-typeset .platform-grid {
   display: grid;
   gap: 0.8em;
@@ -56,13 +57,23 @@
   background-color: var(--md-code-bg-color);
   border: 0.05rem solid var(--md-typeset-table-color);
   border-radius: 0.2rem;
+  color: inherit;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
+  font: inherit;
   justify-content: center;
-  margin: 0;
   padding: 0.9em 0.6em;
   text-align: center;
-  width: auto; /* Material sets figure { width: fit-content }; undo it so tiles fill the column */
+  transition: border-color 125ms, box-shadow 125ms, transform 125ms;
+  width: 100%;
+}
+
+.md-typeset .platform-tile:hover,
+.md-typeset .platform-tile:focus-visible {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: var(--md-shadow-z1);
+  transform: translateY(-0.1rem);
 }
 
 .md-typeset .platform-tile img {
@@ -73,13 +84,169 @@
   width: auto;
 }
 
-.md-typeset .platform-tile figcaption {
+.md-typeset .platform-tile__name {
   font-size: 0.72rem;
-  font-style: normal;
   font-weight: 600;
-  margin: 0.7em 0 0;
-  max-width: none;
+  margin-top: 0.7em;
 }
+
+.md-typeset .platform-dialog {
+  background-color: var(--md-default-bg-color);
+  border: 0.05rem solid var(--md-typeset-table-color);
+  border-radius: 0.4rem;
+  box-shadow: var(--md-shadow-z3);
+  color: var(--md-default-fg-color);
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  padding: 0;
+  width: 34rem;
+}
+
+/* Only when open: a display rule on the closed dialog would override the browser's display: none */
+.md-typeset .platform-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep the page still behind an open card; scrolling it would also make Material
+   rewrite the URL hash. The stable gutter stops the layout shifting. */
+html:has(.platform-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.md-typeset .platform-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.md-typeset .platform-dialog__close-form {
+  margin: 0;
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+}
+
+.md-typeset .platform-dialog__close {
+  align-items: center;
+  background-color: var(--md-default-bg-color);
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--md-shadow-z1);
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+  display: flex;
+  height: 1.6rem;
+  justify-content: center;
+  padding: 0;
+  width: 1.6rem;
+}
+
+.md-typeset .platform-dialog__close:hover,
+.md-typeset .platform-dialog__close:focus-visible {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .platform-dialog__close svg {
+  fill: currentColor;
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+.md-typeset .platform-dialog__media {
+  align-items: center;
+  background-color: var(--md-code-bg-color);
+  border-bottom: 0.05rem solid var(--md-typeset-table-color);
+  display: flex;
+  flex: none;
+  height: min(14rem, 35dvh);
+  justify-content: center;
+  padding: 1rem;
+}
+
+.md-typeset .platform-dialog__media img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.md-typeset .platform-dialog__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.9rem 1.2rem 1.2rem;
+}
+
+.md-typeset .platform-dialog__category {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.md-typeset .platform-dialog__title {
+  color: var(--md-default-fg-color);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  margin: 0.1rem 0 0.9rem;
+}
+
+.md-typeset .platform-specs {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.md-typeset .platform-spec {
+  background-color: var(--md-code-bg-color);
+  border-radius: 0.2rem;
+  padding: 0.45rem 0.65rem;
+}
+
+/* With an odd number of fields, the first spans the row so the rest pair up (Make | Model, ...) */
+.md-typeset .platform-spec:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.md-typeset .platform-spec dt {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.md-typeset .platform-spec dd {
+  font-size: 0.78rem;
+  margin: 0.1rem 0 0;
+}
+
+@media screen and (max-width: 30em) {
+  .md-typeset .platform-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.md-typeset .platform-tbc {
+  color: var(--md-default-fg-color--light);
+  font-style: italic;
+}
+
+.md-typeset .platform-badge {
+  border-radius: 1rem;
+  display: inline-block;
+  font-weight: 600;
+  padding: 0 0.6em;
+  white-space: nowrap;
+}
+
+.md-typeset .platform-badge--ok   { background-color: rgba(0, 200, 83, 0.2); }
+.md-typeset .platform-badge--warn { background-color: rgba(255, 145, 0, 0.22); }
+.md-typeset .platform-badge--bad  { background-color: rgba(255, 23, 68, 0.2); }
+.md-typeset .platform-badge--off  { background-color: var(--md-default-fg-color--lightest); }
 
 /* Footer */
 .md-footer-meta {
